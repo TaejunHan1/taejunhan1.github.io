@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="referrer" content="no-referrer"><title>Car Remote</title>
+<body style="font:17px/1.5 system-ui;max-width:480px;margin:60px auto;padding:0 20px"><p id="m">돌아가는 중이에요...</p>
+<script>
+// Return the browser to the owner's own computer. Only private Tailscale addresses (100.64.0.0/10) are accepted.
+const m = (new URLSearchParams(location.search).get('state') || '').match(/^[\w-]+~(100\.(\d+)\.\d+\.\d+:5173)$/)
+if (m && m[2] >= 64 && m[2] <= 127) location.replace('http://' + m[1] + '/setup/callback' + location.search)
+else document.getElementById('m').textContent = '설정 화면에서 다시 시작해 주세요.'
+</script></body></html>
